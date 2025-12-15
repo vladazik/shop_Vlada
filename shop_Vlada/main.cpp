@@ -6,26 +6,21 @@
 
 // ----------------------Учетные записи------------------
 size_t userSize = 3;
-size_t staffCount = 1;//сделать провекри
+size_t staffCount = 1;//сделать проверки
 std::string userStatus[3]{ "Супер администратор","Администратор","cote" };
 std::string* loginArr = new std::string[userSize]{ "admin","admin123","cote" };
-std::string* passArr = new std::string[userSize]{ "admin","admin123","cote" };
+std::string* passArr = new std::string[userSize]{ "admin","admin123","12345" };
 std::string* statusArr = new std::string[userSize]{ userStatus[0],userStatus[1],userStatus[2] };
 double* bonusArr = new double[userSize] {0.0, 0.0, 0.0};
 unsigned int* userIdArr = new unsigned int[userSize] {1, 2, 3};
 unsigned int currentId = 0;
 std::string currentStatus;
 
-
-
-
 void ChangeUsers();
 void ShowUsers(int mode = 0);
 void AddNewUsers();
 void ChangePass();
 void DeleteUser();
-
-//-------------------------------------------------------
 
 //---------------------Склад-----------------------------
 size_t storageSize = 0;
@@ -37,13 +32,10 @@ bool isStorageCreate = false;
 
 void createStorage();
 void ShowStorage(int mode = 0);
-
 void zeroCreateStorage();
-
 void AddStorageItem();
 void RemoveStorageItem();
 void ChangePrice();
-
 void ChangeStorage();
 void AddNewItem();
 void ChangeName();
@@ -51,8 +43,8 @@ void DeleteItem();
 
 
 template<typename ArrType>
+
 void FillArray(ArrType* dynamicArray, ArrType* staticArray, size_t arraySize);
-//-------------------------------------------------------
 
 //---------------------Продажи---------------------------
 
@@ -71,8 +63,7 @@ void Selling();
 void CheckArrAppend();
 void PrintCheck(double& totalSum);
 void StorageReturner();
-
-
+void Discounts(double& totalSum);
 
 
 //--------------------Служебные функции------------------
@@ -106,14 +97,12 @@ int main()
 	SetConsoleOutputCP(1251);
 	srand(time(NULL));
 
-
 	Start();
 	delete[] loginArr, passArr, statusArr, bonusArr, userIdArr;
 	if (isStorageCreate)
 	{
 		delete[]idArr, nameArr, counterArr, priceArr;
 	}
-
 
 	return 0;
 }
@@ -175,6 +164,7 @@ void ChangeUsers()
 	}
 
 }
+
 void ShowUsers(int mode)
 {
 	if (mode == 0)
@@ -210,7 +200,7 @@ void AddNewUsers()
 		while (true)
 		{
 			system("cls");
-			std::cout << "Введите логин нового пользователяили exit для выхода ";
+			std::cout << "Введите логин нового пользователя или \*exit\* для выхода: ";
 			Getline(newLogin);
 			if (newLogin == "exit")
 			{
@@ -225,7 +215,7 @@ void AddNewUsers()
 			}
 			else
 			{
-				std::cout << "Допустимые сиволы a-z, A-Z, 0-9\n\n";
+				std::cout << "Допустимые символы a-z, A-Z, 0-9\n\n";
 				Sleep(1500);
 			}
 		}
@@ -233,7 +223,7 @@ void AddNewUsers()
 		while (exit)
 		{
 			system("cls");
-			std::cout << "Введите пароль нового пользователяили exit для выхода ";
+			std::cout << "Введите пароль нового пользователя или \*exit\* для выхода: ";
 			Getline(newPass);
 			if (newPass == "exit")
 			{
@@ -248,7 +238,7 @@ void AddNewUsers()
 			}
 			else
 			{
-				std::cout << "Допустимые сиволы a-z, A-Z, 0-9 + спец символы\n\n";
+				std::cout << "Допустимые символы a-z, A-Z, 0-9 + спец символы\n\n";
 				Sleep(1500);
 			}
 		}
@@ -256,12 +246,12 @@ void AddNewUsers()
 		while (exit)
 		{
 			system("cls");
-			std::cout << "Выберите роль нового пользователяили exit для выхода";
+			std::cout << "Выберите роль нового пользователя или \*exit\* для выхода: ";
 			std::cout << "1 - Админ\n 2 - Сотрудник\nВвод: ";
 			Getline(choose);
 			if (choose == "exit")
 			{
-				std::cout << "Отмена добавление нового пользователя";
+				std::cout << "Отмена добавления нового пользователя";
 				exit = false;
 				Sleep(1500);
 				break;
@@ -330,7 +320,7 @@ void AddNewUsers()
 				delete[]loginArrTemp, passArrTemp, statusArrTemp, userIdArrTemp, bonusArrTemp;
 				std::cout << "Идет подготовка....";
 				Sleep(2000);
-				std::cout << "Пользователь успешно добавлен\n\n";
+				std::cout << "Пользователь успешно добавлен!\n\n";
 				Sleep(1500);
 				exit == false;
 				break;
@@ -378,7 +368,7 @@ void ChangePass()
 			ShowUsers();
 			isAdmin = 1;
 		}
-		std::cout << "\nВыберите номер пользовател для смены пароля или exit для выхода - ";
+		std::cout << "\nВыберите номер пользователя для смены пароля или \*exit\* для выхода: ";
 		Getline(choose);
 
 		if (choose == "exit")
@@ -392,7 +382,7 @@ void ChangePass()
 			userId = std::stoi(choose);
 			if (userId<isAdmin || userId>userSize - 1)
 			{
-				std::cout << "Пользователя с таким номером не существует \n";
+				std::cout << "Пользователя с таким номером не существует!\n";
 				Sleep(1500);
 				continue;
 			}
@@ -410,13 +400,13 @@ void ChangePass()
 			if (currentStatus == userStatus[1] && statusArr[userId] == userStatus[1])
 			{
 
-				std::cout << "Нельзя менять пароль Администратору!\n";
+				std::cout << "Нельзя изменять пароль Администратору!\n";
 				Sleep(1500);
 				break;
 			}
-			std::cout << "Введите новый пароль для пользователя" << loginArr[userId] << " - ";
+			std::cout << "Введите новый пароль для пользователя: " << loginArr[userId] << " - ";
 			Getline(newPass1);
-			std::cout << "Подтвердить новый пароль для пользователя" << loginArr[userId] << " - ";
+			std::cout << "Подтвердите новый пароль для пользователя: " << loginArr[userId] << " - ";
 			Getline(newPass2);
 			if (CheckPass(newPass1) && CheckPass(newPass2))
 			{
@@ -430,7 +420,7 @@ void ChangePass()
 			}
 			else
 			{
-				std::cout << "Повторите попытку\nПароли не одинаковые или совподают с действующим паролем\n";
+				std::cout << "Повторите попытку\n*Пароли не одинаковые или совпадают с действующим паролем\n";
 				Sleep(1500);
 			}
 
@@ -449,22 +439,22 @@ void DeleteUser()
 	{
 		if (currentStatus == userStatus[0] && userSize < 2)
 		{
-			std::cout << "Нет доступных пользователей для удаления";
+			std::cout << "Нет доступных пользователей для удаления!";
 			Sleep(1500);
 			return;
 		}
 		else if (currentStatus == userStatus[1] && staffCount < 1)
 		{
-			std::cout << "Нет доступных пользователей для удаления";
+			std::cout << "Нет доступных пользователей для удаления!";
 			Sleep(1500);
 			return;
 		}
 		ShowUsers();
-		std::cout << "\nВыберите номер пользователя для удаление или exit для выхода - ";
+		std::cout << "\nВыберите номер пользователя для удаление или \*exit\* для выхода: ";
 		Getline(choose);
 		if (choose == "exit")
 		{
-			std::cout << "Отмена удаление пользователя!\n";
+			std::cout << "Отмена удаление пользователя\n";
 			Sleep(1500);
 			break;
 		}
@@ -474,7 +464,7 @@ void DeleteUser()
 			userId = std::stoi(choose);
 			if (userId<isAdmin || userId > userSize - 1)
 			{
-				std::cout << "Пользователя с таким номером не существует\n";
+				std::cout << "Пользователя с таким номером не существует!\n";
 				Sleep(1500);
 				break;
 			}
@@ -484,17 +474,17 @@ void DeleteUser()
 				system("cls");
 				if (currentStatus == userStatus[1] && statusArr[userId] == userStatus[1])
 				{
-					std::cout << "Нельзя удалить администратора\n";
+					std::cout << "Нельзя удалить администратора!\n";
 					Sleep(1500);
 					break;
 				}
 
-				std::cout << "Удаление пользователя - " << loginArr[userId] << "\n\n";
-				std::cout << "Для подтверждения введите пароль супер администратора или exit для выхода - ";
+				std::cout << "Удаление пользователя: " << loginArr[userId] << "\n\n";
+				std::cout << "Для подтверждения введите пароль супер администратора или \*exit\* для выхода: ";
 				Getline(checkPass);
 				if (checkPass == "exit")
 				{
-					std::cout << "Отмена удаление пользователя - " << loginArr[userId] << "\n";
+					std::cout << "Отмена удаление пользователя: " << loginArr[userId] << "\n";
 					Sleep(1500);
 					break;
 				}
@@ -525,27 +515,22 @@ void DeleteUser()
 						userIdArrTemp[i] = i + 1;
 					}
 
-
 					std::swap(loginArr, loginArrTemp);
 					std::swap(passArr, passArrTemp);
 					std::swap(statusArr, statusArrTemp);
 					std::swap(bonusArr, bonusArrTemp);
 					std::swap(userIdArr, userIdArrTemp);
 
-
-
 					delete[]loginArrTemp, passArrTemp, statusArrTemp, userIdArrTemp, bonusArrTemp;
 					std::cout << "Идет подготовка....";
 					Sleep(2000);
-					std::cout << "Пользователь успешно удален\n\n";
+					std::cout << "Пользователь успешно удален!\n\n";
 					Sleep(1500);
 					break;
-
-
 				}
 				else
 				{
-					std::cout << "Некоректный пароль!";
+					std::cout << "Некорректный пароль!";
 				}
 			}
 		}
@@ -553,10 +538,7 @@ void DeleteUser()
 		{
 			Err();
 		}
-
-
 	}
-
 }
 
 //------------------------------------------------------------------------
@@ -644,7 +626,7 @@ void ShowIncome()
 {
 	system("cls");
 	std::cout << "Текущая прибыль за смену\n\n";
-	std::cout << "Наличыный расчет: " << cashIncome << "\n";
+	std::cout << "Наличный расчет: " << cashIncome << "\n";
 	std::cout << "Безналичный расчет: " << bankIncome << "\n";
 	std::cout << "Итого: " << bankIncome + cashIncome << "\n\n";
 	std::cout << "Сумма ваших продаж: " << bonusArr[currentId] << "\n\n";
@@ -702,9 +684,8 @@ void Selling()
 
 	while (true)
 	{
-
 		ShowStorage();
-		std::cout << "\nВведите ID товара для покупки или exit для завершение выбора товара - ";
+		std::cout << "\nВведите ID товара для покупки или \*exit\* для завершение выбора товара: ";
 		Getline(chooseId);
 		if (chooseId == "exit")
 		{
@@ -716,8 +697,9 @@ void Selling()
 				break;
 			}
 			PrintCheck(totalSum);
+			Discounts(totalSum);
 
-			std::cout << "\nПодтвердить покупку?\n 1 - Да\n2 - Добавить еще товар\n3 - Отмена\nВвод - ";
+			std::cout << "\nПодтвердить покупку?\n1 - Да\n2 - Добавить еще товар\n3 - Отмена\nВвод - ";
 			Getline(choose);
 			if (choose == "1")
 			{
@@ -736,13 +718,13 @@ void Selling()
 							money = std::stod(chooseMoney);
 							if (money < totalSum)
 							{
-								std::cout << "Недостаточно средств!\n";
+								std::cout << "Недостаточно средств!(\n";
 								Sleep(1500);
 								continue;
 							}
 							else if (money - totalSum > cash)
 							{
-								std::cout << "НЕт возможности дать сдачи\n";
+								std::cout << "Нет возможности дать сдачи\n";
 								Sleep(1500);
 								continue;
 							}
@@ -776,7 +758,7 @@ void Selling()
 								Sleep(sleeptimer);
 								sleeptimer -= 100;
 							}
-							std::cout << "\nСоединение не установлено.Повторите попытку\n\n";
+							std::cout << "\nСоединение не установлено. Повторите попытку\n\n";
 							Sleep(1500);
 						}
 						else
@@ -788,7 +770,7 @@ void Selling()
 								Sleep(sleeptimer);
 								sleeptimer -= 100;
 							}
-							std::cout << "\nОплата прошла успешно.Спасибо за покупку\n\n";
+							std::cout << "\nОплата прошла успешно. Спасибо за покупку!\n\n";
 							system("pause");
 							bankIncome += totalSum;
 							bonusArr[currentId] += totalSum;
@@ -798,7 +780,7 @@ void Selling()
 					}
 					else if (choose == "cot" || choose == "cot")
 					{
-						std::cout << "Оплатили вам счет. Всего доброго!\n";
+						std::cout << "Коты пукнули на вас. Всего доброго!)\n";
 						Sleep(1500);
 						system("cls");
 						break;
@@ -862,12 +844,12 @@ void Selling()
 			continue;
 		}
 
-		std::cout << "\nВведите кол-во товара или exit для выбора другого товара - ";
+		std::cout << "\nВведите кол-во товара или \*exit\* для выбора другого товара: ";
 		Getline(chooseCount);
 
 		if (chooseCount == "exit")
 		{
-			std::cout << "Отмена покупки товара - " << nameArr[id] << "\n";
+			std::cout << "Отмена покупки товара: " << nameArr[id] << "\n";
 			Sleep(1500);
 			continue;
 		}
@@ -902,7 +884,7 @@ void Selling()
 		counterArr[id] -= count;
 		totalSum += totalPriceArrCheck[index];
 
-		std::cout << "\n Товар добавлен в чек\n\n";
+		std::cout << "\n Товар добавлен в чек!\n\n";
 		Sleep(1000);
 
 	}
@@ -951,7 +933,7 @@ void PrintCheck(double& totalSum)
 		std::cout << i + 1 << "\t" << idArrCheck[i] << "\t" << std::left << std::setw(25) << nameArrCheck[i] <<
 			"\t" << priceArrCheck[i] << "\t" << countArrCheck[i] << "\t" << totalPriceArrCheck[i] << "\n";
 	}
-	std::cout << "Итого к оплате  - " << totalSum << "\n\n";
+	std::cout << "Итого к оплате: " << totalSum << "\n\n";
 
 }
 
@@ -978,9 +960,6 @@ void StorageReturner()
 
 }
 
-
-
-
 //-----------------------------------------------------
 
 void Start()
@@ -995,7 +974,7 @@ void Start()
 			{
 				while (true)
 				{
-					std::cout << "Выберите склад \n1 - готовый склад\n 2 - создать новый склад\n Ввод - ";
+					std::cout << "Выберите склад \n1 - готовый склад\n2 - создать новый склад\nВвод - ";
 					Getline(choose);
 					if (choose == "1")
 					{
@@ -1072,9 +1051,9 @@ bool login()
 	while (true)
 	{
 		std::cout << "\n\n\nКотоКофейня\n\n\n";
-		std::cout << "Введите логин ";
+		std::cout << "Введите логин: ";
 		Getline(login);
-		std::cout << "Введите пароль ";
+		std::cout << "Введите пароль: ";
 		Getline(pass);
 
 		if (login == "exit" && pass == "exit")
@@ -1089,8 +1068,8 @@ bool login()
 			if (login == loginArr[i] && pass == passArr[i])
 			{
 				system("cls");
-				std::cout << "Пользователь " << loginArr[i] << "\n\nДобро пожаловать\n\n";
-				std::cout << "Наш статус " << statusArr[i] << "\n\n";
+				std::cout << "Пользователь: " << loginArr[i] << "\n\nДобро пожаловать!\n\n";
+				std::cout << "Наш статус: " << statusArr[i] << "\n\n";
 				currentStatus = statusArr[i];
 				currentId = userIdArr[i];
 				return true;
@@ -1150,7 +1129,7 @@ bool CheckLogin(const std::string& str)
 	{
 		if (!loginSymbols.count(sym))
 		{
-			std::cout << "Некоретный логин\n";
+			std::cout << "Некорректный логин\n";
 			Sleep(1500);
 			return false;
 		}
@@ -1173,7 +1152,7 @@ bool Logout()
 	system("cls");
 	while (true)
 	{
-		std::cout << "Для подтверждения выхода из пользователя введте свой пароль или \"exit\" для возврата в меню: ";
+		std::cout << "Для подтверждения выхода из пользователя введите свой пароль или \"exit\" для возврата в меню: ";
 		Getline(choose);
 		if (choose == "exit")
 		{
@@ -1210,7 +1189,7 @@ bool CheckPass(const std::string& str)
 	{
 		if (!passSymbols.count(sym))
 		{
-			std::cout << "Некоретный пароль\n";
+			std::cout << "Некорректный пароль\n";
 			Sleep(1500);
 			return false;
 		}
@@ -1230,13 +1209,15 @@ bool CheckPass(const std::string& str)
 	}
 	else
 	{
-		std::cout << "Минимум 3 символа и 3 цифры";
+		std::cout << "Минимум 3 символа и 3 цифры!";
 		Sleep(1500);
 		return false;
 	}
 
 	return true;
 }
+
+//-----------------------------------------------------
 
 void ShowSuperAdminMenu()
 {
@@ -1416,7 +1397,7 @@ bool IsNumber(const std::string& str)
 {
 	if (str.size() <= 0 || str.size() >= 10)
 	{
-		std::cout << "Ошибка длина числа, максимум девятизначные числа\n\n";
+		std::cout << "Ошибка длина числа, максимум девятизначные числа!\n\n";
 		Sleep(1500);
 		return false;
 	}
@@ -1441,7 +1422,7 @@ void AddStorageItem()
 	{
 		system("cls");
 		ShowStorage(1);
-		std::cout << "Введите id товара или \"exit\" для выхода ";
+		std::cout << "Введите id товара или \"exit\" для выхода: ";
 		Getline(chooseID);
 
 		if (chooseID == "exit")
@@ -1450,7 +1431,7 @@ void AddStorageItem()
 			Sleep(1500);
 			break;
 		}
-		std::cout << "Введите кол-во товара для пополнения ";
+		std::cout << "Введите кол-во товара для пополнения: ";
 		Getline(chooseCount);
 
 		if (IsNumber(chooseID) && IsNumber(chooseCount))
@@ -1460,19 +1441,19 @@ void AddStorageItem()
 
 			if (id<0 || id>storageSize - 1 || count < 0 || count>300)
 			{
-				std::cout << "Некорректный id или кол-во \n Максимальное кол-во товаров 300 \n";
+				std::cout << "Некорректный id или кол-во \n *Максимальное кол-во товаров 300 \n";
 				Sleep(1500);
 			}
 			else
 			{
 				std::cout << std::left << std::setw(25) << nameArr[id] << "\t"
 					<< counterArr[id] << "---->" << counterArr[id] + count << "\n\n";
-				std::cout << "Подтвердить? \n1-да \n2 нет\n Ввод - ";
+				std::cout << "Подтвердить? \n1-да \n2 нет\nВвод - ";
 				Getline(choose);
 				if (choose == "1")
 				{
 					counterArr[id] += count;
-					std::cout << "Товар успешно пополнен";
+					std::cout << "Товар успешно пополнен!";
 					Sleep(1500);
 					system("cls");
 					break;
@@ -1501,7 +1482,7 @@ void RemoveStorageItem()
 	{
 		system("cls");
 		ShowStorage(1);
-		std::cout << "Введите id товара или \"exit\" для выхода ";
+		std::cout << "Введите id товара или \"exit\" для выхода: ";
 		Getline(chooseID);
 
 		if (chooseID == "exit")
@@ -1510,7 +1491,7 @@ void RemoveStorageItem()
 			Sleep(1500);
 			break;
 		}
-		std::cout << "Введите кол-во товара для списания ";
+		std::cout << "Введите кол-во товара для списания: ";
 		Getline(chooseCount);
 
 		if (IsNumber(chooseID) && IsNumber(chooseCount))
@@ -1520,7 +1501,7 @@ void RemoveStorageItem()
 
 			if (id<0 || id>storageSize - 1 || count < 0 || count>counterArr[id])
 			{
-				std::cout << "Некорректный id или кол-во \n Максимально кол-во для списания товаров - \n"
+				std::cout << "Некорректный id или кол-во \n *Максимально кол-во для списания товаров: \n"
 					<< counterArr[id] << "\n\n";
 				Sleep(1500);
 			}
@@ -1528,12 +1509,12 @@ void RemoveStorageItem()
 			{
 				std::cout << std::left << std::setw(25) << nameArr[id] << "\t"
 					<< counterArr[id] << "---->" << counterArr[id] - count << "\n\n";
-				std::cout << "Подтвердить? \n1-да \n2 нет\n Ввод - ";
+				std::cout << "Подтвердить? \n1-да \n2 нет\nВвод - ";
 				Getline(choose);
 				if (choose == "1")
 				{
 					counterArr[id] -= count;
-					std::cout << "Товар успешно списан";
+					std::cout << "Товар успешно списан!";
 					Sleep(1500);
 					system("cls");
 					break;
@@ -1562,7 +1543,7 @@ void ChangePrice()
 	{
 		system("cls");
 		ShowStorage(2);
-		std::cout << "Введите id товара или \"exit\" для выхода ";
+		std::cout << "Введите id товара или \"exit\" для выхода: ";
 		Getline(chooseID);
 
 		if (chooseID == "exit")
@@ -1571,7 +1552,7 @@ void ChangePrice()
 			Sleep(1500);
 			break;
 		}
-		std::cout << "Введите новую цену товара ";
+		std::cout << "Введите новую цену товара: ";
 		Getline(choosePrice);
 
 		if (IsNumber(chooseID) && IsNumber(choosePrice))
@@ -1581,19 +1562,19 @@ void ChangePrice()
 
 			if (id < 0 || id > storageSize - 1 || newPrice < 0.0 || newPrice > 200000.99)
 			{
-				std::cout << "Некорректный id или кол-во \n Максимально цена товар - 200000.99 \n\n";
+				std::cout << "Некорректный id или кол-во \n *Максимально цена товар - 200000.99 \n\n";
 				Sleep(1500);
 			}
 			else
 			{
 				std::cout << std::left << std::setw(25) << nameArr[id] << "\t"
 					<< priceArr[id] << "---->" << newPrice << "\n\n";
-				std::cout << "Подтвердить? \n1-да \n2 нет\n Ввод - ";
+				std::cout << "Подтвердить? \n1-да \n2 нет\nВвод - ";
 				Getline(choose);
 				if (choose == "1")
 				{
 					priceArr[id] = newPrice;
-					std::cout << "Цена успешно изменена";
+					std::cout << "Цена успешно изменена!";
 					Sleep(1500);
 					system("cls");
 					break;
@@ -1667,8 +1648,8 @@ void AddNewItem()
 		while (true)
 		{
 			system("cls");
-			std::cout << "\tДобавление нового товара\nВведите exit для прекращение операции\n\n";
-			std::cout << "Введите название нового товара - ";
+			std::cout << "\tДобавление нового товара\n *Введите \*exit\* для прекращение операции\n\n";
+			std::cout << "Введите название нового товара: ";
 			Getline(newName);
 			if (newName == "exit")
 			{
@@ -1679,7 +1660,7 @@ void AddNewItem()
 			}
 			if (newName.size() <= 0 || newName.size() >= 60)
 			{
-				std::cout << "Ошибка имени.Максимальная длина 60 символов";
+				std::cout << "Ошибка имени. Максимальная длина 60 символов!";
 				Sleep(1500);
 			}
 			else
@@ -1691,8 +1672,8 @@ void AddNewItem()
 		while (exit)
 		{
 			system("cls");
-			std::cout << "\tДобавление нового товара\nВведите exit для прекращение операции\n\n";
-			std::cout << "Введите кол-во нового товара - ";
+			std::cout << "\tДобавление нового товара\n *Введите \*exit\* для прекращение операции\n\n";
+			std::cout << "Введите кол-во нового товара: ";
 			Getline(newCount);
 			if (newCount == "exit")
 			{
@@ -1706,7 +1687,7 @@ void AddNewItem()
 				count = std::stoi(newCount);
 				if (count > 300 || count < 0)
 				{
-					std::cout << "Ошибка максимального кол-во товаров. Не более 300 ед";
+					std::cout << "Ошибка максимального кол-во товаров. Не более 300 ед!";
 					Sleep(1500);
 				}
 				else
@@ -1719,8 +1700,8 @@ void AddNewItem()
 		while (exit)
 		{
 			system("cls");
-			std::cout << "\tДобавление нового товара\nВведите exit для прекращение операции\n\n";
-			std::cout << "Введите цену нового товара - ";
+			std::cout << "\tДобавление нового товара\n *Введите \*exit\* для прекращение операции\n\n";
+			std::cout << "Введите цену нового товара: ";
 			Getline(newPrice);
 			if (newPrice == "exit")
 			{
@@ -1734,7 +1715,7 @@ void AddNewItem()
 				price = std::stod(newPrice);
 				if (price > 200000.99 || price < 0)
 				{
-					std::cout << "Ошибка максимальной цены товаров. Не более 200000.99 руб";
+					std::cout << "Ошибка максимальной цены товаров. Не более 200000.99 руб!";
 					Sleep(1500);
 				}
 				else
@@ -1778,7 +1759,7 @@ void AddNewItem()
 				delete[]idArrTemp, nameArrTemp, countArrTemp, priceArrTemp;
 				std::cout << "Идет подготовка....";
 				Sleep(2000);
-				std::cout << "Товар успешно добавлен\n\n";
+				std::cout << "Товар успешно добавлен!\n\n";
 				Sleep(1500);
 				break;
 
@@ -1811,7 +1792,7 @@ void ChangeName()
 		system("cls");
 		ShowStorage(3);
 
-		std::cout << "\nВведите id товара или exit для выхода - ";
+		std::cout << "\nВведите id товара или \*exit\* для выхода: ";
 		Getline(chooseId);
 		if (chooseId == "exit")
 		{
@@ -1819,11 +1800,11 @@ void ChangeName()
 			Sleep(1500);
 			break;
 		}
-		std::cout << "Введите новое название товара - ";
+		std::cout << "Введите новое название товара: ";
 		Getline(newName);
 		if (newName.size() <= 0 || newName.size() >= 60)
 		{
-			std::cout << "Ошибка имени.Максимальная длина 60 символов";
+			std::cout << "Ошибка имени. Максимальная длина 60 символов!";
 			Sleep(1500);
 		}
 		else if (IsNumber(chooseId))
@@ -1831,18 +1812,18 @@ void ChangeName()
 			id = std::stoi(chooseId) - 1;
 			if (id<0 || id>storageSize - 1)
 			{
-				std::cout << "Ошибка ID!\n";
+				std::cout << "Ошибка ID\n";
 				Sleep(1500);
 			}
 			else
 			{
 				std::cout << nameArr[id] << " ----> " << newName << "\n\n";
-				std::cout << "Подвердить? \n1 - да\n2- нет\nВвод ";
+				std::cout << "Подтвердить? \n1 - да\n2- нет\nВвод - ";
 				Getline(choose);
 				if (choose == "1")
 				{
 					nameArr[id] = newName;
-					std::cout << "Смена названия завершена";
+					std::cout << "Смена названия завершена!";
 					Sleep(1500);
 					break;
 				}
@@ -1874,7 +1855,7 @@ void DeleteItem()
 	{
 		system("cls");
 		ShowStorage(3);
-		std::cout << "\nВведите Id товара для удаление или exit для выхода";
+		std::cout << "\nВведите Id товара для удаление или \*exit\* для выхода: ";
 		Getline(chooseID);
 		if (chooseID == "exit")
 		{
@@ -1893,7 +1874,7 @@ void DeleteItem()
 			}
 			else
 			{
-				std::cout << "Товар на удаление - " << nameArr[id] << "\n\n";
+				std::cout << "Товар на удаление: " << nameArr[id] << "\n\n";
 				std::cout << "Подтвердить?\n1-да\n2-нет\nВвод - ";
 				Getline(choose);
 				if (choose == "1")
@@ -1924,7 +1905,7 @@ void DeleteItem()
 					delete[]idArrTemp, nameArrTemp, countArrTemp, priceArrTemp;
 					std::cout << "Идет подготовка....";
 					Sleep(2000);
-					std::cout << "Товар успешно удален\n\n";
+					std::cout << "Товар успешно удален!\n\n";
 					Sleep(1500);
 					break;
 				}
@@ -1950,7 +1931,7 @@ inline void Getline(std::string& str)
 
 inline void Err(int time)
 {
-	std::cout << "Некоректный ввод\n\n";
+	std::cout << "Некорректный ввод\n\n";
 	Sleep(time);
 	system("cls");
 }
@@ -1963,3 +1944,45 @@ void FillArray(ArrType* dynamicArray, ArrType* staticArray, size_t arraySize)
 		dynamicArray[i] = staticArray[i];
 	}
 }
+//-----------------------------------------------------
+
+void Discounts(double& totalSum)
+{
+	double discountTotal = 0; 
+	double discount = 0;
+	unsigned int count = 0, discountedItems = 0;
+		
+		//  скидки 
+
+	for (size_t i = 0; i < checkSize; i++)
+	{
+		count = countArrCheck[i];
+		discountedItems = count / 3;
+
+		if (discountedItems > 0)
+		{
+			discount = discountedItems * (priceArrCheck[i] * 0.20);
+			discountTotal += discount;
+			totalPriceArrCheck[i] -= discount;
+		}
+	}
+
+		totalSum = 0;
+	for (size_t i = 0; i < checkSize; i++)
+	{
+		totalSum += totalPriceArrCheck[i];
+	}
+
+	if (totalSum >= 1500)
+	{
+		discount = totalSum * 0.10;
+		discountTotal += discount;
+		totalSum -= discount;
+	}
+
+	std::cout << "Сумма всех скидок: \n" << discountTotal << " руб.\n";
+	std::cout << "Итого к оплате после скидок: " << totalSum << " руб.\n\n";
+}
+
+
+
